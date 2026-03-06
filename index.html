@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sakshi ❤️</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family: Arial, sans-serif;
+background:#0f0c29;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* stars */
+
+.star{
+position:absolute;
+background:white;
+width:2px;
+height:2px;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+#startScreen{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+#startBtn{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4b6e;
+color:white;
+cursor:pointer;
+}
+
+.slide{
+display:none;
+height:100vh;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+font-size:42px;
+text-shadow:0 0 10px pink;
+}
+
+p{
+font-size:22px;
+max-width:650px;
+}
+
+.heart{
+position:absolute;
+color:#ff4b6e;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.glow{
+font-size:26px;
+margin-top:20px;
+color:#ff6ec7;
+text-shadow:0 0 10px #ff6ec7,0 0 20px #ff6ec7,0 0 30px pink;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+<h1>For Sakshi ❤️</h1>
+<button id="startBtn" onclick="startSlides()">Click Here</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c0c61c7c7.mp3?filename=romantic-love-112199.mp3">
+</audio>
+
+<!-- Slide 1 -->
+
+<div class="slide">
+
+<img src="https://media.tenor.com/Qq6qQ6RkR6UAAAAi/hello-kitty-birthday.gif"
+style="width:140px;margin-bottom:20px;">
+
+<h1>Happy Birthday Sakshi 🎂</h1>
+
+<p>
+Aaj ka din bahut special hai...  
+Kyuki aaj meri life ki sabse pyari ladki ka birthday hai.
+
+Tumhari smile meri favourite cheez hai.  
+Aur tum meri life ko beautiful banati ho.
+
+Happy Birthday ❤️
+</p>
+
+</div>
+
+<!-- Slide 2 -->
+
+<div class="slide">
+
+<h1>10 Months Together 💖</h1>
+
+<p>
+Hume saath me <b>10 mahine</b> ho gaye hain.  
+Aur har din tumhare saath aur special lagta hai.
+
+Kabhi hasi, kabhi masti, kabhi choti si nok-jhok…  
+par har moment tumhare saath beautiful hai.
+
+Main bas ye chahta hoon ki humesha  
+tumhare saath rahun.
+</p>
+
+</div>
+
+<!-- Slide 3 -->
+
+<div class="slide">
+
+<h1>For Your Future 🌸</h1>
+
+<p>
+Tum apne saare sapne pure karo.  
+Zindagi me tumhe har khushi mile.  
+Humesha haste raho aur aise hi cute raho.
+
+Aur haan…
+
+<b>I Love You ❤️</b>
+</p>
+
+<div class="glow">
+Navneet ❤️ Sakshi
+</div>
+
+</div>
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+function startSlides(){
+
+document.getElementById("startScreen").style.display="none";
+slides[0].classList.add("active");
+
+document.getElementById("music").play();
+
+setInterval(()=>{
+slides[index].classList.remove("active");
+index++;
+
+if(index>=slides.length){
+index=0;
+}
+
+slides[index].classList.add("active");
+
+},5000)
+
+}
+
+/* hearts */
+
+function createHeart(){
+
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000)
+
+}
+
+setInterval(createHeart,300)
+
+/* stars */
+
+for(let i=0;i<80;i++){
+
+let star=document.createElement("div");
+star.className="star";
+
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(star)
+
+}
+
+</script>
+
+</body>
+</html>
